@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Environment Dashboard</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <meta name="theme-color" content="#1877f2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="IoT Monitor">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style2.css">
+
+    
+</head>
+<body>
+
+<div class="app">
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="top-header">
+            <div>
+                <p class="eyebrow">IoT Environmental Monitoring</p>
+                <h1>Environment Dashboard</h1>
+                <p class="subtitle">Realtime monitoring from Firebase database</p>
+                <div class="header-right">
+
+                    <div class="theme-switch-wrap">
+                        <span>Light Mode</span>
+
+                        <label class="switch-name">
+                            <input type="checkbox" class="checkbox" id="themeToggle">
+
+                            <div class="back"></div>
+
+                            <svg class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+                                <path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"></path>
+                            </svg>
+
+                            <svg class="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                <path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"></path>
+                            </svg>
+                        </label>
+                    </div>
+
+                    <div class="connection-pill checking" id="firebaseConnection">
+                        <span class="connection-dot"></span>
+                        <strong id="firebaseConnectionText">Checking Firebase...</strong>
+                    </div>
+                </div>
+            </div>
+
+
+                <!-- <div class="header-right">
+
+                    <div class="theme-switch-wrap">
+                        <span>Light Mode</span>
+
+                        <label class="switch-name">
+                            <input type="checkbox" class="checkbox" id="themeToggle">
+
+                            <div class="back"></div>
+
+                            <svg class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+                                <path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"></path>
+                            </svg>
+
+                            <svg class="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                <path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"></path>
+                            </svg>
+                        </label>
+                    </div>
+                </div> -->
+
+            <!-- <div class="header-status">
+                <div class="status-top">
+                    <span id="topStatusBadge" class="status-badge status-badge-safe">SAFE</span>
+                </div>
+
+                <div class="time-group">
+                    <div class="time-block">
+                        <span class="time-label">Current time</span>
+                        <strong id="liveClock" class="time-value">--</strong>
+                    </div>
+
+                    <div class="time-divider"></div>
+
+                    <div class="time-block">
+                        <span class="time-label">Last data update</span>
+                        <strong id="lastUpdate" class="time-value">--</strong>
+                    </div>
+                </div>
+            </div> -->
+            <div class="header-status">
+                <div class="clock-head">
+                    <span class="live-indicator">
+                        <i></i>
+                        Live
+                    </span>
+
+                    <span id="topStatusBadge" class="status-badge status-badge-safe">SAFE</span>
+                </div>
+
+                <div class="clock-main-box">
+                    <span class="clock-label">Current Time</span>
+                    <strong id="liveClock" class="clock-value">--</strong>
+                </div>
+
+                <div class="last-update-box">
+                    <span>Last data update</span>
+                    <strong id="lastUpdate">--</strong>
+                </div>
+            </div>
+                    
+        
+        </header>
+
+        <!-- DESKTOP CONTROL AREA -->
+        <section class="dashboard-grid">
+
+            <!-- MAIN STATUS PANEL -->
+            <div class="status-panel panel-safe" id="statusBanner">
+                <div class="status-content">
+                    <div class="status-icon" id="statusIcon">✅</div>
+
+                    <div>
+                        <p class="panel-label">Current Environment</p>
+                        <h2 id="mainStatus">SAFE</h2>
+                        <p id="mainNote">Environment condition is normal</p>
+                    </div>
+                </div>
+
+                <!-- <div class="status-mini">
+                    <div>
+                        <span>Total Records</span>
+                        <strong id="totalRecords">--</strong>
+                    </div>
+                    <div>
+                        <span>Data Source</span>
+                        <strong>Firebase</strong>
+                    </div>
+                </div> -->
+            </div>
+
+            <!-- SENSOR CARDS -->
+            <div class="sensor-card temp-card" id="tempCard">
+                <div class="sensor-head">
+                    <div>
+                        <span>Nhiệt độ</span>
+                        <h3 id="tempValue">--°C</h3>
+                    </div>
+                    <div class="sensor-icon">🌡️</div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="tempProgress"></div>
+                </div>
+
+                <p id="tempLevel">Waiting data...</p>
+            </div>
+
+            <div class="sensor-card humid-card" id="humidCard">
+                <div class="sensor-head">
+                    <div>
+                        <span>Độ ẩm</span>
+                        <h3 id="humidValue">--%</h3>
+                    </div>
+                    <div class="sensor-icon">💧</div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="humidProgress"></div>
+                </div>
+
+                <p id="humidLevel">Waiting data...</p>
+            </div>
+
+            <div class="sensor-card dust-card" id="dustCard">
+                <div class="sensor-head">
+                    <div>
+                        <span>Mức độ bụi</span>
+                        <h3 id="dustValue">--</h3>
+                    </div>
+                    <div class="sensor-icon">🌫️</div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="dustProgress"></div>
+                </div>
+
+                <p id="dustLevel">Waiting data...</p>
+            </div>
+
+        </section>
+
+        <!-- MAIN CONTENT -->
+        <section class="content-grid">
+
+            <!-- CHART AREA -->
+            <div class="chart-section">
+                <div class="section-title">
+                    <div>
+                        <h2>Environmental Trends</h2>
+                        <p>Latest 10 sensor records</p>
+                    </div>
+                </div>
+
+                <!-- Mobile tabs -->
+                <div class="chart-tabs">
+                    <button class="chart-tab active" data-target="tempBox">Temp</button>
+                    <button class="chart-tab" data-target="humidBox">Humidity</button>
+                    <button class="chart-tab" data-target="dustBox">Dust</button>
+                </div>
+
+                <div class="chart-layout">
+                    <div class="chart-panel chart-large active-chart" id="tempBox">
+                        <div class="chart-panel-head">
+                            <h3>Temperature Trend</h3>
+                            <span>°C</span>
+                        </div>
+                        <canvas id="tempChart"></canvas>
+                    </div>
+
+                    <div class="chart-panel" id="humidBox">
+                        <div class="chart-panel-head">
+                            <h3>Humidity</h3>
+                            <span>%</span>
+                        </div>
+                        <canvas id="humidChart"></canvas>
+                    </div>
+
+                    <div class="chart-panel" id="dustBox">
+                        <div class="chart-panel-head">
+                            <h3>Dust PM2.5</h3>
+                            <span>PM</span>
+                        </div>
+                        <canvas id="dustChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIDE SUMMARY -->
+            <aside class="side-panel">
+
+                <!-- <div class="summary-box">
+                    <h2>Quick Summary</h2>
+
+                    <div class="summary-list">
+                        <div class="summary-item">
+                            <span>Max Temperature</span>
+                            <strong id="maxTemp">--°C</strong>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>Max Humidity</span>
+                            <strong id="maxHumid">--%</strong>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>Max Dust</span>
+                            <strong id="maxDust">--</strong>
+                        </div>
+
+                        <div class="summary-item danger-summary">
+                            <span>Danger Records</span>
+                            <strong id="dangerCount">--</strong>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="summary-box compact-summary">
+                    <div class="compact-summary-header">
+    <h2>Today Summary</h2>
+
+    <div class="summary-date-control">
+        <p id="summaryDate">--</p>
+        <input type="date" id="summaryDatePicker">
+        <button type="button" id="summaryTodayBtn">Today</button>
+    </div>
+</div>
+
+                    <div class="compact-summary-list">
+
+                        <div class="compact-summary-row">
+                            <span>🌡 Temp</span>
+
+                            <div>
+                                <small>High</small>
+                                <strong id="maxTemp">--°C</strong>
+                            </div>
+
+                            <div>
+                                <small>Low</small>
+                                <strong id="minTemp">--°C</strong>
+                            </div>
+                        </div>
+
+                        <div class="compact-summary-row">
+                            <span>💧 Humid</span>
+
+                            <div>
+                                <small>High</small>
+                                <strong id="maxHumid">--%</strong>
+                            </div>
+
+                            <div>
+                                <small>Low</small>
+                                <strong id="minHumid">--%</strong>
+                            </div>
+                        </div>
+
+                        <div class="compact-summary-row">
+                            <span>🌫 Dust</span>
+
+                            <div>
+                                <small>High</small>
+                                <strong id="maxDust">--</strong>
+                            </div>
+
+                            <div>
+                                <small>Low</small>
+                                <strong id="minDust">--</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Giữ id cũ để JS không lỗi, nhưng không hiển thị nữa -->
+                    <strong id="dangerCount" style="display: none;">0</strong>
+                </div>
+                <div class="system-box">
+                    <h2>System Health</h2>
+
+                    <div class="health-row">
+                        <span>Firebase</span>
+                        <strong id="firebaseStatus">Checking...</strong>
+                    </div>
+
+                    <div class="health-row">
+                        <span>LoRa Gateway</span>
+                        <strong id="gatewayStatus">Checking...</strong>
+                    </div>
+
+                    <div class="health-row">
+                        <span>Sensor Node</span>
+                        <strong id="nodeStatus">Checking...</strong>
+                    </div>
+                </div>
+                
+                <div class="mobile-action-box" id="mobileActionBox">
+                    <div class="action-icon" id="actionIcon">✅</div>
+
+                    <div>
+                        <h2 id="actionTitle">Environment is safe</h2>
+                        <p id="actionText">No action is needed right now.</p>
+                    </div>
+                </div>
+
+            </aside>
+
+        </section>
+
+        <!-- HISTORY -->
+        <section class="history-section">
+            <div class="section-title">
+                <div>
+                    <h2>Environmental History Log</h2>
+                    <p>Latest 30 records</p>
+                </div>
+            </div>
+
+            <!-- Desktop table -->
+            <div class="history-table-container">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Temperature</th>
+                            <th>Humidity</th>
+                            <th>Dust</th>
+                            <th>Status</th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Mobile cards -->
+            <div class="history-card-list" id="historyCardList"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+    "name": "IoT Environment Dashboard",
+    "short_name": "IoT Monitor",
+    "description": "Realtime environmental monitoring dashboard using Firebase.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#0f172a",
+    "theme_color": "#1877f2",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}

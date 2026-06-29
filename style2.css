@@ -1,0 +1,1173 @@
+/* ================= COMPACT HEADER TIME CARD ================= */
+
+/* .header-status {
+    min-width: 430px;
+    padding: 18px 20px;
+    border-radius: 24px;
+    background: linear-gradient(
+        180deg,
+        rgba(30, 41, 59, 0.96),
+        rgba(15, 23, 42, 0.92)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    position: relative;
+    overflow: hidden;
+}
+
+.header-status::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    top: -55px;
+    right: -35px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.status-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.time-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.time-block {
+    text-align: center;
+    padding: 4px 18px;
+}
+
+.time-block:first-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.time-label {
+    display: block;
+    font-size: 13px;
+    color: #93c5fd;
+    margin-bottom: 8px;
+}
+
+.time-value {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.time-divider {
+    display: none;
+}
+
+
+@media (max-width: 768px) {
+    .header-status {
+        width: 100%;
+        min-width: unset;
+        padding: 18px;
+    }
+
+    .time-group {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .time-block {
+        padding: 0;
+    }
+
+    .time-block:first-child {
+        border-right: none;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .time-value {
+        font-size: 16px;
+    }
+} */
+
+/* ================= EYE-CATCHING CLOCK CARD ================= */
+
+.header-status {
+    width: 420px;
+    min-width: 420px;
+    padding: 18px;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at top right, rgba(239, 68, 68, 0.20), transparent 32%),
+        radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.16), transparent 35%),
+        linear-gradient(145deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.96));
+    border: 1px solid rgba(148, 163, 184, 0.20);
+    box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    position: relative;
+    overflow: hidden;
+}
+
+.header-status::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -75px;
+    top: -80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.header-status::after {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 999px;
+    /* background: linear-gradient(90deg, #38bdf8, #a855f7, #ef4444); */
+    opacity: 0.8;
+}
+
+.clock-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #93c5fd;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.live-indicator i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 14px rgba(34, 197, 94, 0.9);
+    animation: livePulse 1.2s infinite;
+}
+
+@keyframes livePulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    70% {
+        transform: scale(1.8);
+        opacity: 0.25;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.clock-main-box {
+    position: relative;
+    z-index: 1;
+    padding: 18px;
+    border-radius: 22px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+}
+
+.clock-label {
+    display: block;
+    color: #93c5fd;
+    font-size: 13px;
+    margin-bottom: 8px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.clock-value {
+    display: block;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+    white-space: nowrap;
+}
+
+.last-update-box {
+    position: relative;
+    z-index: 1;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.last-update-box span {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.last-update-box strong {
+    color: #e5e7eb;
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .header-status {
+        width: 100%;
+        min-width: unset;
+        padding: 16px;
+        border-radius: 24px;
+    }
+
+    .clock-value {
+        font-size: 20px;
+    }
+
+    .last-update-box {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .last-update-box strong {
+        font-size: 15px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================= COMPACT TODAY SUMMARY ================= */
+
+.compact-summary {
+    padding: 20px;
+}
+
+.compact-summary-header {
+    margin-bottom: 14px;
+}
+
+.compact-summary-header h2 {
+    font-size: 22px;
+}
+
+.compact-summary-header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.compact-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.compact-summary-row {
+    display: grid;
+    grid-template-columns: 1fr 72px 72px;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.compact-summary-row span {
+    color: var(--soft);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.compact-summary-row div {
+    text-align: right;
+}
+
+.compact-summary-row small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 3px;
+}
+
+.compact-summary-row strong {
+    color: white;
+    font-size: 17px;
+}
+
+@media (max-width: 480px) {
+    .compact-summary-row {
+        grid-template-columns: 1fr 65px 65px;
+        padding: 11px 12px;
+    }
+
+    .compact-summary-row strong {
+        font-size: 16px;
+    }
+}
+
+
+
+
+
+/* ================= THEME SWITCH POSITION ================= */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.theme-switch-wrap {
+    padding: 14px 16px;
+    border-radius: 22px;
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-switch-wrap span {
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+/* ================= SWITCH DESIGN ================= */
+
+.switch-name {
+    --dark-sky: #1877f2;
+    --moon: #dbeafe;
+    --light-sky: linear-gradient(135deg, #0084ff, #8b5cf6, #ec4899);
+    --sun: #ffffff;
+
+    display: inline-block;
+    position: relative;
+    border-radius: 5em;
+    cursor: pointer;
+    width: 80px;
+    height: 40px;
+    overflow: hidden;
+    transition: all 0.5s;
+    box-shadow: 0 10px 25px rgba(0, 132, 255, 0.25);
+}
+
+.switch-name .back {
+    background: #1e40af;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    transition: 0.5s ease-in-out;
+}
+
+.switch-name .checkbox {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.switch-name .checkbox:checked ~ .back {
+    background: var(--light-sky);
+}
+
+.switch-name .checkbox:checked ~ .moon {
+    transform: translate(100%) rotate(180deg);
+    opacity: 0;
+}
+
+.switch-name .checkbox:checked ~ .sun {
+    transform: translate(100%) rotate(180deg);
+    opacity: 1;
+}
+
+.switch-name .moon {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    padding: 0.4em;
+    fill: var(--moon);
+    transition: 0.5s;
+    z-index: 2;
+}
+
+.switch-name .sun {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    padding: 0.4em;
+    fill: var(--sun);
+    transition: 0.5s;
+    opacity: 0;
+    z-index: 2;
+}
+
+/* ================= MESSENGER / FACEBOOK THEME ================= */
+
+body.messenger-theme {
+    --bg: #07162f;
+    --panel: rgba(13, 31, 65, 0.88);
+    --panel-2: rgba(10, 22, 45, 0.9);
+    --border: rgba(96, 165, 250, 0.22);
+    --blue: #0084ff;
+    --green: #31d158;
+    --yellow: #ffd60a;
+    --red: #ff3b30;
+    --muted: #a9c7ff;
+    --soft: #dbeafe;
+
+    background:
+        radial-gradient(circle at 8% 0%, rgba(0, 132, 255, 0.45), transparent 32%),
+        radial-gradient(circle at 75% 8%, rgba(139, 92, 246, 0.36), transparent 30%),
+        radial-gradient(circle at 95% 80%, rgba(236, 72, 153, 0.28), transparent 30%),
+        linear-gradient(135deg, #07162f, #061020 60%, #0b1533);
+}
+
+/* Header text */
+body.messenger-theme .eyebrow {
+    color: #60a5fa;
+    text-shadow: 0 0 16px rgba(0, 132, 255, 0.5);
+}
+
+body.messenger-theme .subtitle {
+    color: #bfdbfe;
+}
+
+/* Switch container */
+body.messenger-theme .theme-switch-wrap {
+    background:
+        linear-gradient(145deg, rgba(0, 132, 255, 0.24), rgba(139, 92, 246, 0.16)),
+        rgba(15, 23, 42, 0.75);
+    border-color: rgba(96, 165, 250, 0.32);
+    box-shadow: 0 18px 42px rgba(0, 132, 255, 0.18);
+}
+
+/* Clock card */
+body.messenger-theme .header-status {
+    background:
+        radial-gradient(circle at top right, rgba(0, 132, 255, 0.30), transparent 34%),
+        radial-gradient(circle at bottom left, rgba(236, 72, 153, 0.20), transparent 36%),
+        linear-gradient(145deg, rgba(15, 35, 75, 0.96), rgba(10, 20, 48, 0.96));
+    border-color: rgba(96, 165, 250, 0.26);
+    box-shadow:
+        0 24px 60px rgba(0, 132, 255, 0.18),
+        0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+body.messenger-theme .header-status::after {
+    background: linear-gradient(90deg, #0084ff, #8b5cf6, #ec4899);
+}
+
+body.messenger-theme .clock-value {
+    color: #ffffff;
+    text-shadow:
+        0 0 18px rgba(0, 132, 255, 0.55),
+        0 0 28px rgba(139, 92, 246, 0.28);
+}
+
+body.messenger-theme .clock-label,
+body.messenger-theme .live-indicator {
+    color: #93c5fd;
+}
+
+/* Panels */
+body.messenger-theme .sensor-card,
+body.messenger-theme .summary-box,
+body.messenger-theme .system-box,
+body.messenger-theme .chart-panel,
+body.messenger-theme .history-table-container,
+body.messenger-theme .history-card,
+body.messenger-theme .mobile-action-box {
+    background:
+        linear-gradient(145deg, rgba(0, 132, 255, 0.10), rgba(139, 92, 246, 0.08)),
+        rgba(15, 31, 65, 0.88);
+    border-color: rgba(96, 165, 250, 0.18);
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.26),
+        0 0 24px rgba(0, 132, 255, 0.06);
+}
+
+/* Main status panel */
+body.messenger-theme .panel-safe {
+    background: linear-gradient(135deg, rgba(0, 132, 255, 0.72), rgba(34, 197, 94, 0.45));
+}
+
+body.messenger-theme .panel-warning {
+    background: linear-gradient(135deg, rgba(255, 214, 10, 0.7), rgba(0, 132, 255, 0.42));
+}
+
+body.messenger-theme .panel-danger {
+    background: linear-gradient(135deg, rgba(255, 59, 48, 0.68), rgba(139, 92, 246, 0.58), rgba(0, 132, 255, 0.42));
+}
+
+/* Cards levels */
+body.messenger-theme .level-safe {
+    background:
+        linear-gradient(135deg, rgba(0, 132, 255, 0.20), rgba(34, 197, 94, 0.14)),
+        rgba(15, 31, 65, 0.88);
+}
+
+body.messenger-theme .level-warning {
+    background:
+        linear-gradient(135deg, rgba(255, 214, 10, 0.24), rgba(0, 132, 255, 0.12)),
+        rgba(15, 31, 65, 0.88);
+}
+
+body.messenger-theme .level-danger {
+    background:
+        linear-gradient(135deg, rgba(255, 59, 48, 0.28), rgba(139, 92, 246, 0.18)),
+        rgba(15, 31, 65, 0.88);
+}
+
+/* Table */
+body.messenger-theme .history-table th {
+    background: rgba(13, 42, 90, 0.98);
+}
+
+body.messenger-theme .history-table td {
+    border-top-color: rgba(96, 165, 250, 0.16);
+}
+
+/* Summary compact rows */
+body.messenger-theme .compact-summary-row,
+body.messenger-theme .summary-item,
+body.messenger-theme .health-row,
+body.messenger-theme .last-update-box {
+    background: rgba(255, 255, 255, 0.075);
+    border: 1px solid rgba(96, 165, 250, 0.08);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .header-right {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .theme-switch-wrap {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 14px 16px;
+    }
+}
+
+
+
+/* ================= SOFT DAY / MESSENGER THEME ================= */
+/* Dán xuống cuối style.css để ghi đè theme cyberpunk cũ */
+
+body.messenger-theme {
+    --bg: #eef6ff;
+    --panel: rgba(255, 255, 255, 0.76);
+    --panel-2: rgba(241, 245, 249, 0.9);
+    --border: rgba(59, 130, 246, 0.18);
+    --text: #0f172a;
+    --muted: #64748b;
+    --soft: #334155;
+    --blue: #1877f2;
+    --green: #16a34a;
+    --yellow: #eab308;
+    --red: #ef4444;
+
+    color: var(--text);
+    background:
+        radial-gradient(circle at 8% 0%, rgba(24, 119, 242, 0.20), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(96, 165, 250, 0.22), transparent 32%),
+        radial-gradient(circle at 50% 100%, rgba(186, 230, 253, 0.38), transparent 35%),
+        linear-gradient(135deg, #f8fbff, #eef6ff 45%, #e0f2fe);
+}
+
+/* Header */
+body.messenger-theme .top-header h1 {
+    color: #0f172a;
+}
+
+body.messenger-theme .eyebrow {
+    color: #1877f2;
+    text-shadow: none;
+}
+
+body.messenger-theme .subtitle {
+    color: #64748b;
+}
+
+/* Messenger Mode switch wrapper */
+body.messenger-theme .theme-switch-wrap {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(24, 119, 242, 0.16);
+    box-shadow: 0 14px 34px rgba(37, 99, 235, 0.12);
+}
+
+body.messenger-theme .theme-switch-wrap span {
+    color: #1e40af;
+}
+
+/* Clock card */
+body.messenger-theme .header-status {
+    background:
+        radial-gradient(circle at top right, rgba(24, 119, 242, 0.16), transparent 34%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(226, 239, 255, 0.78));
+    border-color: rgba(24, 119, 242, 0.18);
+    box-shadow:
+        0 24px 55px rgba(37, 99, 235, 0.14),
+        0 18px 45px rgba(15, 23, 42, 0.10);
+}
+
+body.messenger-theme .header-status::after {
+    background: linear-gradient(90deg, #1877f2, #60a5fa, #93c5fd);
+}
+
+body.messenger-theme .clock-main-box {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(24, 119, 242, 0.12);
+}
+
+body.messenger-theme .clock-label,
+body.messenger-theme .live-indicator {
+    color: #1877f2;
+}
+
+body.messenger-theme .clock-value {
+    color: #0f172a;
+    text-shadow: none;
+}
+
+body.messenger-theme .last-update-box {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(24, 119, 242, 0.10);
+}
+
+body.messenger-theme .last-update-box span {
+    color: #64748b;
+}
+
+body.messenger-theme .last-update-box strong {
+    color: #1e293b;
+}
+
+/* Main status panel vẫn giữ màu cảnh báo nhưng mềm hơn */
+body.messenger-theme .panel-safe {
+    background: linear-gradient(135deg, #38bdf8, #22c55e);
+}
+
+body.messenger-theme .panel-warning {
+    background: linear-gradient(135deg, #facc15, #fb923c);
+}
+
+body.messenger-theme .panel-danger {
+    background: linear-gradient(135deg, #ef4444, #ec4899);
+}
+
+/* Cards / boxes */
+body.messenger-theme .sensor-card,
+body.messenger-theme .summary-box,
+body.messenger-theme .system-box,
+body.messenger-theme .chart-panel,
+body.messenger-theme .history-table-container,
+body.messenger-theme .history-card,
+body.messenger-theme .mobile-action-box {
+    background: rgba(255, 255, 255, 0.74);
+    border-color: rgba(24, 119, 242, 0.14);
+    box-shadow:
+        0 18px 42px rgba(37, 99, 235, 0.10),
+        0 14px 32px rgba(15, 23, 42, 0.06);
+}
+
+body.messenger-theme .sensor-head span,
+body.messenger-theme .section-title p,
+body.messenger-theme .compact-summary-header p,
+body.messenger-theme .summary-item span,
+body.messenger-theme .health-row span,
+body.messenger-theme .chart-panel-head span {
+    color: #64748b;
+}
+
+body.messenger-theme .sensor-head h3,
+body.messenger-theme .section-title h2,
+body.messenger-theme .summary-box h2,
+body.messenger-theme .system-box h2,
+body.messenger-theme .chart-panel-head h3,
+body.messenger-theme .compact-summary-row span,
+body.messenger-theme .compact-summary-row strong {
+    color: #0f172a;
+}
+
+body.messenger-theme .sensor-card p {
+    color: #334155;
+}
+
+/* Sensor level colors mềm hơn */
+body.messenger-theme .level-safe {
+    background:
+        linear-gradient(135deg, rgba(34, 197, 94, 0.16), rgba(255, 255, 255, 0.82));
+}
+
+body.messenger-theme .level-warning {
+    background:
+        linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(255, 255, 255, 0.82));
+}
+
+body.messenger-theme .level-danger {
+    background:
+        linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(255, 255, 255, 0.82));
+}
+
+/* Summary rows */
+body.messenger-theme .compact-summary-row,
+body.messenger-theme .summary-item,
+body.messenger-theme .health-row {
+    background: rgba(241, 245, 249, 0.92);
+    border: 1px solid rgba(24, 119, 242, 0.08);
+}
+
+body.messenger-theme .compact-summary-row small {
+    color: #64748b;
+}
+
+/* Table */
+body.messenger-theme .history-table th {
+    background: rgba(219, 234, 254, 0.96);
+    color: #0f172a;
+}
+
+body.messenger-theme .history-table td {
+    color: #334155;
+    border-top-color: rgba(37, 99, 235, 0.12);
+}
+
+body.messenger-theme .history-table tr:hover {
+    background: rgba(219, 234, 254, 0.45);
+}
+
+body.messenger-theme .row-safe {
+    background-color: rgba(34, 197, 94, 0.08);
+}
+
+body.messenger-theme .row-warning {
+    background-color: rgba(234, 179, 8, 0.10);
+}
+
+body.messenger-theme .row-danger {
+    background-color: rgba(239, 68, 68, 0.10);
+}
+
+/* Mobile history card */
+body.messenger-theme .history-card-safe {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.14), rgba(255, 255, 255, 0.84));
+}
+
+body.messenger-theme .history-card-warning {
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.15), rgba(255, 255, 255, 0.84));
+}
+
+body.messenger-theme .history-card-danger {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(255, 255, 255, 0.84));
+}
+
+body.messenger-theme .history-data div {
+    background: rgba(241, 245, 249, 0.92);
+}
+
+body.messenger-theme .history-note {
+    color: #334155;
+}
+
+
+/* ================= STRONGER STATUS BADGES FOR DAY MODE ================= */
+
+body.messenger-theme .status-badge {
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-shadow: none;
+}
+
+/* SAFE */
+body.messenger-theme .status-badge-safe {
+    color: #047857;
+    background: rgba(34, 197, 94, 0.18);
+    border: 1px solid rgba(16, 185, 129, 0.65);
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.18);
+}
+
+/* WARNING */
+body.messenger-theme .status-badge-warning {
+    color: #b45309;
+    background: rgba(250, 204, 21, 0.22);
+    border: 1px solid rgba(234, 179, 8, 0.68);
+    box-shadow: 0 0 14px rgba(234, 179, 8, 0.18);
+}
+
+/* DANGER */
+body.messenger-theme .status-badge-danger {
+    color: #b91c1c;
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(239, 68, 68, 0.68);
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.18);
+}
+
+
+
+/* ================= FIREBASE CONNECTION STATUS ================= */
+
+.connection-pill {
+    width: fit-content;
+    margin-top: 14px;
+    padding: 10px 16px;
+    border-radius: 999px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+.connection-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #94a3b8;
+}
+
+.connection-pill strong {
+    font-size: 13px;
+    color: #cbd5e1;
+    letter-spacing: 0.3px;
+}
+
+.connection-pill.connected {
+    border-color: rgba(34, 197, 94, 0.35);
+    background: rgba(34, 197, 94, 0.12);
+}
+
+.connection-pill.connected .connection-dot {
+    background: #22c55e;
+    box-shadow: 0 0 14px rgba(34, 197, 94, 0.85);
+    animation: firebasePulse 1.3s infinite;
+}
+
+.connection-pill.connected strong {
+    color: #86efac;
+}
+
+.connection-pill.disconnected {
+    border-color: rgba(239, 68, 68, 0.38);
+    background: rgba(239, 68, 68, 0.12);
+}
+
+.connection-pill.disconnected .connection-dot {
+    background: #ef4444;
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.8);
+}
+
+.connection-pill.disconnected strong {
+    color: #fecaca;
+}
+
+.connection-pill.checking {
+    border-color: rgba(250, 204, 21, 0.35);
+    background: rgba(250, 204, 21, 0.10);
+}
+
+.connection-pill.checking .connection-dot {
+    background: #facc15;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.75);
+}
+
+.connection-pill.checking strong {
+    color: #fde68a;
+}
+
+@keyframes firebasePulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    70% {
+        transform: scale(1.8);
+        opacity: 0.35;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Day mode */
+body.messenger-theme .connection-pill {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(24, 119, 242, 0.14);
+    box-shadow: 0 14px 34px rgba(37, 99, 235, 0.12);
+}
+
+body.messenger-theme .connection-pill.connected {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(22, 163, 74, 0.35);
+}
+
+body.messenger-theme .connection-pill.connected strong {
+    color: #15803d;
+}
+
+body.messenger-theme .connection-pill.disconnected {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(220, 38, 38, 0.35);
+}
+
+body.messenger-theme .connection-pill.disconnected strong {
+    color: #b91c1c;
+}
+
+body.messenger-theme .connection-pill.checking {
+    background: rgba(234, 179, 8, 0.14);
+    border-color: rgba(202, 138, 4, 0.30);
+}
+
+body.messenger-theme .connection-pill.checking strong {
+    color: #92400e;
+}
+
+@media (max-width: 768px) {
+    .connection-pill {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+/* ================= MOBILE HEADER FIX ================= */
+@media (max-width: 768px) {
+    .top-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+    }
+
+    /* Khối chữ bên trái */
+    .header-left,
+    .top-header > div:first-child {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .eyebrow,
+    .top-header h1,
+    .subtitle {
+        text-align: center;
+    }
+
+    /* Khung Light Mode full ngang màn */
+    .theme-switch-wrap {
+        width: 100%;
+        margin-top: 18px;
+        padding: 14px 18px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .theme-switch-wrap span {
+        text-align: left;
+    }
+
+    /* Firebase connected full ngang màn luôn cho đều */
+    .connection-pill {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Clock card full ngang màn */
+    .header-right {
+        width: 100%;
+    }
+
+    .header-status {
+        width: 100%;
+        min-width: unset;
+    }
+}
+
+
+/* ================= STATIC GRADIENT CYBERPUNK EYEBROW ================= */
+.eyebrow {
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    display: inline-block;
+    position: relative;
+
+    background: linear-gradient(90deg, #22d3ee, #3b82f6, #8b5cf6, #ec4899);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+
+    text-shadow: 0 0 12px rgba(59, 130, 246, 0.18);
+}
+
+.eyebrow::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin-top: 6px;
+    border-radius: 999px;
+
+    background: linear-gradient(90deg, #22d3ee, #3b82f6, #8b5cf6, #ec4899);
+
+    box-shadow:
+        0 0 8px rgba(34, 211, 238, 0.45),
+        0 0 16px rgba(139, 92, 246, 0.28);
+}
+
+.health-row strong.health-online {
+    color: #22c55e;
+}
+
+.health-row strong.health-warning {
+    color: #facc15;
+}
+
+.health-row strong.health-offline {
+    color: #ef4444;
+}
+
+/* ================= SUMMARY DATE PICKER ================= */
+
+.summary-date-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.summary-date-control p {
+    margin: 0;
+}
+
+.summary-date-control input[type="date"] {
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--soft);
+    font-weight: 700;
+    outline: none;
+}
+
+.summary-date-control input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(1);
+}
+
+body.messenger-theme .summary-date-control input[type="date"] {
+    background: rgba(241, 245, 249, 0.95);
+    color: #0f172a;
+    border-color: rgba(24, 119, 242, 0.16);
+}
+
+body.messenger-theme .summary-date-control input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: none;
+}
+
+@media (max-width: 480px) {
+    .summary-date-control {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .summary-date-control input[type="date"] {
+        width: 100%;
+    }
+}
+
+
+#summaryTodayBtn {
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.14);
+    color: #bae6fd;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#summaryTodayBtn:hover {
+    background: rgba(56, 189, 248, 0.24);
+}
+
+body.messenger-theme #summaryTodayBtn {
+    background: rgba(24, 119, 242, 0.12);
+    color: #1d4ed8;
+    border-color: rgba(24, 119, 242, 0.22);
+}
